@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "5000:5000"
+    volumes:
+      - db_data:/usr/src/app/data   # используем именованный том, а не прямой файл
+    env_file:
+      - ./backend/.env              # загружаем переменные из backend/.env
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:5000/api   # это не секрет, можно оставить
+    ports:
+      - "80:80"
+
+volumes:
+  db_data:
